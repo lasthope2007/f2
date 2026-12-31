@@ -46,3 +46,10 @@ When refreshing `/f2/invoices/1`, GitHub Pages serves `404.html` (= SPA shell) a
 ## Updating
 
 Push to `main` → workflow rebuilds, tests and redeploys. The service worker shows an in-app "new version ready" banner; clicking it activates the update.
+
+## Verified behaviour on the live site
+
+- `https://lasthope2007.github.io/f2/` returns 200 and renders the Persian RTL dashboard.
+- Direct loads of nested routes (for example `/f2/invoices` or `/f2/print/invoice/1`) return HTTP status 404 from GitHub Pages and serve `404.html` (= the SPA shell); the app then renders the correct route. This status code is a GitHub Pages limitation for static hosting — the page works and refreshes correctly in the browser.
+- `sw.js`, `manifest.webmanifest`, fonts, icons and hashed assets load from `/f2/` and the service worker registers.
+- Workflows verified on the live URL: create customer, create product, issue invoice, partial payment, data persistence after refresh, stock update, print route.
